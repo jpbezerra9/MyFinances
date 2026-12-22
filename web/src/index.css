@@ -1,11 +1,14 @@
-/* Design system: cores, tipografia, espaçamento e raio num só lugar. */
+/* Design system: paleta #E1FD0A / #98BAFF / #000000 / #E7E8EA (tema escuro). */
 :root {
-  --text: #57505f;
-  --text-h: #08060d;
-  --bg: #fff;
-  --surface: #f6f5f1;
-  --border: #e5e4e7;
-  --accent: #8a2be2;
+  --bg: #000000;
+  --surface: #111113;
+  --surface-2: #1b1b1f;
+  --border: #26262b;
+  --text-h: #e7e8ea;
+  --text: #9a9da6;
+  --accent: #e1fd0a;
+  --accent-2: #98baff;
+  --on-accent: #000000;
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
 
@@ -18,11 +21,12 @@
   --space-6: 32px;
   --space-7: 48px;
 
-  /* Raio externo; elementos internos usam raio externo - espaçamento */
-  --radius: 12px;
+  /* Raio interno = raio externo - espaçamento */
+  --radius: 24px;
+  --radius-inner: 12px;
 
   font: 16px/1.5 var(--sans);
-  color-scheme: light dark;
+  color-scheme: dark;
   color: var(--text);
   background: var(--bg);
   font-synthesis: none;
@@ -30,23 +34,12 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #b4bac4;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --surface: #1f2028;
-    --border: #2e303a;
-    --accent: #c084fc;
-  }
-}
-
 body {
   margin: 0;
 }
 
 #root {
-  width: 860px;
+  width: 960px;
   max-width: 100%;
   margin: 0 auto;
   min-height: 100svh;

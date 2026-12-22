@@ -1,3 +1,5 @@
+import Icone from './Icone'
+import { estiloCategoria } from '../utils/categorias'
 import { formatarData, formatarReal } from '../utils/formatar'
 
 function ListaGastos({ gastos }) {
@@ -17,14 +19,24 @@ function ListaGastos({ gastos }) {
           </tr>
         </thead>
         <tbody>
-          {ordenados.map((g) => (
-            <tr key={g.id}>
-              <td className="secundario">{formatarData(g.data)}</td>
-              <td>{g.descricao}</td>
-              <td className="secundario">{g.categoria}</td>
-              <td className="direita">{formatarReal(g.valor)}</td>
-            </tr>
-          ))}
+          {ordenados.map((g) => {
+            const { cor, icone } = estiloCategoria(g.categoria)
+            return (
+              <tr key={g.id}>
+                <td className="secundario">{formatarData(g.data)}</td>
+                <td>{g.descricao}</td>
+                <td>
+                  <span className="etiqueta-categoria">
+                    <span style={{ color: cor, display: 'inline-flex' }}>
+                      <Icone nome={icone} tamanho={16} />
+                    </span>
+                    {g.categoria}
+                  </span>
+                </td>
+                <td className="direita">{formatarReal(g.valor)}</td>
+              </tr>
+            )
+          })}
         </tbody>
       </table>
     </section>

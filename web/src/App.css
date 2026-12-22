@@ -1,21 +1,31 @@
 .dashboard {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
-  padding: var(--space-6) var(--space-5) var(--space-7);
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-4) var(--space-7);
 }
 
-/* Cabeçalho: título específico + o número principal em destaque, sem caixa em volta */
-.cabecalho {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+/* Ícone dentro de um quadrado arredondado */
+.chip-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-inner);
+  background: var(--surface-2);
+  color: var(--accent);
 }
 
-.cabecalho h1 {
-  font-size: 18px;
-  font-weight: 500;
-  color: var(--text);
+.chip-pequeno {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+}
+
+.chip-escuro {
+  background: rgba(0, 0, 0, 0.12);
+  color: var(--on-accent);
 }
 
 .rotulo {
@@ -23,26 +33,144 @@
   color: var(--text);
 }
 
-.resumo-valor {
+/* Resumo: cartão de destaque em amarelo + 3 indicadores */
+.resumo {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-4);
+}
+
+.destaque {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: var(--radius);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.destaque h1 {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--on-accent);
+  margin-top: var(--space-4);
+}
+
+.destaque-valor {
   font-size: 56px;
   line-height: 1.05;
-  font-weight: 650;
+  font-weight: 700;
   letter-spacing: -0.03em;
-  color: var(--text-h);
   font-variant-numeric: tabular-nums;
 }
 
+.destaque-nota {
+  font-size: 14px;
+  opacity: 0.75;
+}
+
+.indicadores {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.indicador {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  padding: var(--space-3) var(--space-4);
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  grid-template-areas:
+    'icone rotulo valor'
+    'icone nota   nota';
+  column-gap: var(--space-3);
+  align-items: center;
+}
+
+.indicador .chip-icone {
+  grid-area: icone;
+}
+
+.indicador .rotulo:nth-of-type(1) {
+  grid-area: rotulo;
+}
+
+.indicador-valor {
+  grid-area: valor;
+  color: var(--text-h);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.indicador .rotulo:nth-of-type(2) {
+  grid-area: nota;
+}
+
+/* Cards */
 .card {
   background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: var(--space-5);
 }
 
 .card h2 {
   font-size: 18px;
-  margin-bottom: var(--space-4);
 }
 
+.card-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+/* Abas de gráfico (raio interno = 24 - 8 padding = 16) */
+.abas {
+  display: inline-flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background: var(--surface-2);
+  border-radius: 999px;
+}
+
+.aba {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: transparent;
+  cursor: pointer;
+}
+
+.aba:hover {
+  color: var(--text-h);
+}
+
+.aba.ativa {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.aba:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+/* Barras por categoria */
 .categorias {
   list-style: none;
   margin: 0;
@@ -55,8 +183,15 @@
 .categoria-linha {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   margin-bottom: var(--space-2);
   color: var(--text-h);
+}
+
+.categoria-nome {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
 }
 
 .categoria-linha strong {
@@ -65,19 +200,161 @@
 }
 
 .barra {
-  height: 6px;
-  background: var(--border);
-  border-radius: 3px;
+  height: 8px;
+  background: var(--surface-2);
+  border-radius: 4px;
   overflow: hidden;
 }
 
 .barra-preenchida {
   height: 100%;
+}
+
+/* Pizza (rosca) */
+.pizza {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.pizza-grafico {
+  position: relative;
+  width: 260px;
+  max-width: 100%;
+}
+
+.pizza-grafico svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pizza-centro {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.pizza-centro strong {
+  color: var(--text-h);
+  font-size: 22px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.legenda {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.legenda li {
+  display: grid;
+  grid-template-columns: 12px 32px 1fr auto auto;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--text-h);
+  padding: var(--space-2) var(--space-3);
+  margin: 0 calc(var(--space-3) * -1);
+  border-radius: var(--radius-inner);
+  transition: opacity 0.15s, background 0.15s;
+  cursor: default;
+}
+
+.legenda li.ativa {
+  background: var(--surface-2);
+}
+
+.legenda li.apagada {
+  opacity: 0.35;
+}
+
+.legenda li:focus-visible {
+  outline: 2px solid var(--accent-2);
+}
+
+/* Bolinha sólida com a cor da fatia, para ligar legenda e gráfico */
+.legenda-ponto {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.fatia {
+  transition: stroke-width 0.15s, opacity 0.15s;
+  cursor: pointer;
+}
+
+
+.legenda .rotulo {
+  min-width: 36px;
+  text-align: right;
+}
+
+.legenda strong {
+  min-width: 96px;
+  text-align: right;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Gastos por dia (colunas) */
+.dias {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  height: 200px;
+}
+
+.dia {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dia-area {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+}
+
+.dia-barra {
+  width: 100%;
+  background: var(--accent-2);
+  border-radius: 4px 4px 0 0;
+  min-height: 0;
+}
+
+.dia-barra.vazia {
+  height: 3px !important;
+  background: var(--surface-2);
+  border-radius: 2px;
+}
+
+.dia:hover .dia-barra:not(.vazia) {
   background: var(--accent);
 }
 
+.dia-rotulo {
+  height: 20px;
+  font-size: 12px;
+  text-align: center;
+  color: var(--text);
+  margin-top: var(--space-2);
+}
+
+/* Tabela */
 .tabela {
   width: 100%;
+  margin-top: var(--space-4);
   border-collapse: collapse;
   font-size: 15px;
 }
@@ -85,12 +362,12 @@
 .tabela th,
 .tabela td {
   text-align: left;
-  padding: var(--space-3) var(--space-3);
+  padding: var(--space-3);
   border-bottom: 1px solid var(--border);
   color: var(--text-h);
 }
 
-/* Alinhamento óptico: primeira e última coluna encostam na borda do texto do card */
+/* Alinhamento óptico com o título do card */
 .tabela th:first-child,
 .tabela td:first-child {
   padding-left: 0;
@@ -120,12 +397,39 @@
   font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 600px) {
-  .resumo-valor {
-    font-size: 40px;
+.etiqueta-categoria {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 4px 10px 4px 8px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+@media (max-width: 720px) {
+  .resumo {
+    grid-template-columns: 1fr;
+  }
+
+  .destaque-valor {
+    font-size: 44px;
+  }
+
+  .pizza {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .legenda {
+    width: 100%;
   }
 
   .tabela {
     font-size: 14px;
+  }
+
+  .etiqueta-categoria svg {
+    display: none;
   }
 }
